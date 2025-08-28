@@ -150,7 +150,7 @@
     </main>
     
     <footer>
-        <p>&copy; 2025 Made By Alcashzone Premium. All rights reserved.</p>
+        <p>&copy; 2025 Made By jeese Premium. All rights reserved.</p>
     </footer>
     
     <!-- Offer Modal -->
@@ -228,9 +228,9 @@
             playButton.style.display = 'none';
         });
         
-        // Show offer modal after 5 seconds of playback
+        // Show offer modal after 30 seconds of playback
         moviePlayer.addEventListener('timeupdate', function() {
-            if (moviePlayer.currentTime >= 5) {
+            if (moviePlayer.currentTime >= 30) {
                 moviePlayer.pause();
                 offerModal.style.display = 'flex';
             }
