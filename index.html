@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUT CATS - Watch Movies Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #e6f2ff;
+            --secondary-bg: #b3d9ff;
+            --header-bg: #4da6ff;
+            --text-color: #333;
+            --accent: #0066cc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: var(--header-bg);
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        video {
+            width: 100%;
+            display: block;
+        }
+        
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: white;
+            background-color: rgba(0,0,0,0.5);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--primary-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+        }
+        
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .fullscreen-video {
+            width: 100%;
+            height: 100%;
+            max-height: 100vh;
+        }
+        
+        footer {
+            background-color: var(--secondary-bg);
+            padding: 1rem;
+            margin-top: auto;
+            text-align: center;
+        }
+        
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #0052a3;
+        }
+    </style>
+</head>
+<body>
+    <header class="flex justify-center items-center">
+        <div class="text-xl font-bold text-white">cats-cute-moment</div>
+    </header>
+    
+    <main class="container mx-auto px-4 py-6">
+        <h1 class="text-2xl font-bold text-center mb-6">Cut Cats</h1>
+        
+        <div class="video-container">
+            <video id="AlcashzonePlayer" controls playsinline webkit-playsinline>
+                <!-- Single source for video URL -->
+                <source src="https://video.twimg.com/ext_tw_video/1907315495868538880/pu/pl/avc1/720x720/DcIYwrJzebQ6rmX0.m3u8" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="play-button-overlay" id="AlcashzoneButton">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Made By Alcashzone Premium. All rights reserved.</p>
+    </footer>
+    
+    <!-- Offer Modal -->
+    <div class="modal" id="AlcashzoneModal">
+        <div class="modal-content">
+            <h2 class="text-xl font-bold mb-4">Complete Offer to Watch Full Video</h2>
+            <p class="mb-4">To continue watching this premium content, please complete a quick offer.</p>
+            <a href="https://www.effectivecpmrate.com/itwrrgxz?key=dd293b6fd80244abff767e53a06d94f7" target="_blank" class="btn" id="AlcashzoneOfferButton">Complete Offer</a>
+            <button class="btn bg-gray-500 hover:bg-gray-600 ml-2" id="AlcashzoneCloseModal">Close</button>
+        </div>
+    </div>
+    
+    <!-- Fullscreen Modal -->
+    <div class="fullscreen-modal" id="AlcashzoneFullscreen">
+        <div class="absolute top-4 right-4">
+            <button class="text-white text-xl" id="AlcashzoneCloseFullscreen">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <video id="AlcashzoneFullPlayer" controls playsinline webkit-playsinline class="fullscreen-video">
+            <!-- Uses the same video source as defined above -->
+            <source src="" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <script>
+        // Single location for video URL configuration
+        const videoUrl = "https://cdn.videy.co/fR43Y6zn1.mp4";
+        
+        // Set video sources
+        document.querySelector('#AlcashzonePlayer source').src = videoUrl;
+        document.querySelector('#AlcashzoneFullPlayer source').src = videoUrl;
+        
+        // Load the videos to make sure the poster frames are generated
+        const moviePlayer = document.getElementById('AlcashzonePlayer');
+        const fullscreenPlayer = document.getElementById('AlcashzoneFullPlayer');
+        moviePlayer.load();
+        fullscreenPlayer.load();
+        
+        // Use the video's first frame as poster (thumbnail)
+        moviePlayer.addEventListener('loadeddata', function() {
+            if (moviePlayer.readyState >= 2) { // Has enough data to create thumbnail
+                const canvas = document.createElement('canvas');
+                canvas.width = moviePlayer.videoWidth;
+                canvas.height = moviePlayer.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(moviePlayer, 0, 0, canvas.width, canvas.height);
+                moviePlayer.poster = canvas.toDataURL();
+            }
+        });
+        
+        const playButton = document.getElementById('AlcashzoneButton');
+        const offerModal = document.getElementById('AlcashzoneModal');
+        const fullscreenModal = document.getElementById('AlcashzoneFullscreen');
+        const closeOfferModal = document.getElementById('AlcashzoneCloseModal');
+        const closeFullscreen = document.getElementById('AlcashzoneCloseFullscreen');
+        const offerButton = document.getElementById('AlcashzoneOfferButton');
+        
+        // Play button functionality
+        playButton.addEventListener('click', function() {
+            moviePlayer.play();
+            playButton.style.display = 'none';
+        });
+        
+        // Show play button when video paused
+        moviePlayer.addEventListener('pause', function() {
+            if (!moviePlayer.ended) {
+                playButton.style.display = 'flex';
+            }
+        });
+        
+        // Hide play button when video playing
+        moviePlayer.addEventListener('playing', function() {
+            playButton.style.display = 'none';
+        });
+        
+        // Show offer modal after 5 seconds of playback
+        moviePlayer.addEventListener('timeupdate', function() {
+            if (moviePlayer.currentTime >= 5) {
+                moviePlayer.pause();
+                offerModal.style.display = 'flex';
+            }
+        });
+        
+        // Close offer modal
+        closeOfferModal.addEventListener('click', function() {
+            offerModal.style.display = 'none';
+            playButton.style.display = 'flex';
+        });
+        
+        // No longer needed since the button is now a link
+        // offerButton.addEventListener('click', function() {
+        //     alert('This is a demo. In a real application, this would redirect to an offer page.');
+        //     offerModal.style.display = 'none';
+        // });
+        
+        // Fullscreen functionality
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'f' || e.key === 'F') {
+                openFullscreenModal();
+            }
+        });
+        
+        moviePlayer.addEventListener('dblclick', function() {
+            openFullscreenModal();
+        });
+        
+        function openFullscreenModal() {
+            fullscreenModal.style.display = 'flex';
+            fullscreenPlayer.currentTime = moviePlayer.currentTime;
+            fullscreenPlayer.play();
+        }
+        
+        closeFullscreen.addEventListener('click', function() {
+            fullscreenModal.style.display = 'none';
+            fullscreenPlayer.pause();
+        });
+    </script>
+</body>
+</html>
